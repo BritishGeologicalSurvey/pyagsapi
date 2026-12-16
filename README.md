@@ -11,7 +11,7 @@
 ![GitHub repo size](https://img.shields.io/github/repo-size/BritishGeologicalSurvey/pyagsapi?style=for-the-badge)
 ![GitHub](https://img.shields.io/github/license/BritishGeologicalSurvey/pyagsapi?style=for-the-badge)
 ![GitHub commit activity](https://img.shields.io/github/commit-activity/y/BritishGeologicalSurvey/pyagsapi?style=for-the-badge)
-![GitHub commits since tagged version](https://img.shields.io/github/commits-since/BritishGeologicalSurvey/pyagsapi/v7.0?style=for-the-badge)
+![GitHub commits since tagged version](https://img.shields.io/github/commits-since/BritishGeologicalSurvey/pyagsapi/v7.1?style=for-the-badge)
 ![GitHub last commit](https://img.shields.io/github/last-commit/BritishGeologicalSurvey/pyagsapi?style=for-the-badge)
 ![GitHub contributors](https://img.shields.io/github/contributors/BritishGeologicalSurvey/pyagsapi?style=for-the-badge)
 
@@ -96,7 +96,7 @@ The updated requirements files must be edited to remove reference to the Nexus m
 ### GUI Customisation
 
 To amend the GUI HTML we recommend running via `Docker` using your own `Dockerfile` like the below to `COPY` in your own templates.
-FROM ghcr.io/britishgeologicalsurvey/pyagsapi:7.0
+FROM ghcr.io/britishgeologicalsurvey/pyagsapi:7.1
 COPY content/static /code/app/static
 COPY content/templates /code/app/templates
 
