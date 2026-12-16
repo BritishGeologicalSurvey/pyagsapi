@@ -34,14 +34,14 @@ def extract_geojson(filepath: Path) -> dict:
     try:
         location: gpd.GeoDataFrame = create_location_gpd(tables)
     except KeyError:
-        msg = f"ERROR: LOCA group missing from {filepath}"
+        msg = f"ERROR: LOCA group missing from {filepath.name}"
         raise ValueError(msg)
 
     # Add project columns and drop unwanted columns
     try:
         project: pd.DataFrame = tables["PROJ"]
     except KeyError:
-        msg = f"ERROR: PROJ group missing from {filepath}"
+        msg = f"ERROR: PROJ group missing from {filepath.name}"
         raise ValueError(msg)
 
     for column in project.columns:

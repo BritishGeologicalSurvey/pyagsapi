@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 
 from fastapi import HTTPException, status
 
@@ -107,6 +108,25 @@ def check_zip_size(zipfile, request):
         raise _payload_too_large(
             f"Uncompressed ZIP contents must be {limit_mb} MB or smaller"
         )
+
+
+def extract_zip_member(zipfile, name, directory):
+    """Extract one ZIP entry into directory and return the path it was written to.
+
+    Returns None for directory entries, which are not files to process.
+
+    The entry name is client-controlled.  ``ZipFile.extract()`` strips absolute
+    paths and ``..`` from it before writing, and returns the path it actually
+    wrote.  That returned path must be used: ``directory / name`` built from the
+    raw name can point outside directory, which would make the handler read a
+    file from the server instead of the uploaded one.
+    """
+    if name.endswith("/"):
+        return None
+    path = Path(zipfile.extract(name, directory))
+    if Path(directory).resolve() not in path.resolve().parents:
+        raise ValueError(f"ZIP entry {name!r} was extracted outside {directory}")
+    return path
 
 
 def get_request_url(request):

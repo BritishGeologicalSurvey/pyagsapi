@@ -26,6 +26,7 @@ from .utils import (
     check_file_size,
     check_total_size,
     check_zip_size,
+    extract_zip_member,
     get_request_url,
     log_responses
 )
@@ -101,8 +102,11 @@ async def validate(
                 zipfile = ZipFile(BytesIO(contents))
                 check_zip_size(zipfile, request)
                 for name in zipfile.namelist():
-                    zipfile.extract(name, tmp_dir)
-                    local_ags_file = tmp_dir / name
+                    # Use the path extract() wrote, never tmp_dir / name: the raw
+                    # entry name can point outside tmp_dir (issue #16).
+                    local_ags_file = extract_zip_member(zipfile, name, tmp_dir)
+                    if local_ags_file is None:
+                        continue  # directory entry
                     result = validate_file(
                         local_ags_file,
                         checkers=checkers,

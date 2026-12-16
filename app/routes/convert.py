@@ -18,6 +18,7 @@ from .utils import (
     check_file_size,
     check_total_size,
     check_zip_size,
+    extract_zip_member,
     zip_responses,
 )
 
@@ -82,8 +83,11 @@ async def convert(
                     zipfile = ZipFile(content_bytes)
                     check_zip_size(zipfile, request)
                     for name in zipfile.namelist():
-                        zipfile.extract(name, tmp_dir)
-                        local_file = tmp_dir / name
+                        # Use the path extract() wrote, never tmp_dir / name: the raw
+                        # entry name can point outside tmp_dir (issue #16).
+                        local_file = extract_zip_member(zipfile, name, tmp_dir)
+                        if local_file is None:
+                            continue  # directory entry
                         _, result = conversion.convert(
                             local_file, results_dir, sorting_strategy=sort_tables
                         )
