@@ -78,7 +78,7 @@ checker_functions = {
 def _payload_too_large(desc):
     """Build a 413 response matching the API's error schema."""
     return HTTPException(
-        status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+        status_code=status.HTTP_413_CONTENT_TOO_LARGE,
         detail={
             "msg": "Payload too large",
             "error": "Payload too large",
