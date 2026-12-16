@@ -86,10 +86,12 @@ app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
 async def landing_page(request: Request):
+    # Starlette 1.x only accepts TemplateResponse(request, name, context); the
+    # old (name, {"request": request, ...}) form fails with a 500.
     return templates.TemplateResponse(
+        request,
         "landing_page.html",
         {
-            "request": request,
             "api_version_path": AGS_API_VERSION,
             "api_version": f'v{API_VERSION}',
             "agslib_version": f'v{metadata.version("python-ags4")}',
